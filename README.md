@@ -6,47 +6,24 @@ The matching is done by Python rules. AI explains the issues, and a person revie
 ## Architecture
 
 ```mermaid
-flowchart TB
-    subgraph DATA["1. Data layer"]
-        CSV[CSV files] --> LOAD[load_data.py] --> DB[(MySQL)]
-    end
-
-    subgraph CORE["2. Matching engine"]
-        MATCH[matcher.py<br/>duplicates, missing and wrong payments]
-    end
-
-    subgraph AI["3. AI layer"]
-        POLICY[policy.txt] --> RAG[rag.py<br/>search by meaning]
-        EXPLAIN[ai.py<br/>explain an issue]
-        AGENT[agent.py<br/>chooses tools]
-        LLM{{Gemini API}}
-        POLICY --> EXPLAIN
-        AGENT --> RAG
-        EXPLAIN <--> LLM
-        AGENT <--> LLM
-        RAG <--> LLM
-    end
-
-    subgraph USE["4. Access layer"]
-        UI[app.py<br/>Streamlit]
-        API[api.py<br/>FastAPI /issues]
-    end
-
-    DB --> MATCH
-    MATCH --> UI
-    MATCH --> API
-    MATCH --> EXPLAIN
-    MATCH --> AGENT
-    DB --> AGENT
-    UI --> EXPLAIN
-    UI --> AGENT
-    UI --> RAG
-    UI --> HUMAN([Human review]) --> REV[(Saved reviews)]
-
-    classDef ai fill:#ede7f6,stroke:#5e35b1,color:#000
-    classDef core fill:#e8f5e9,stroke:#2e7d32,color:#000
-    class RAG,EXPLAIN,AGENT,LLM ai
-    class MATCH core
+flowchart TD
+    csv["CSV files"] --> loader["load_data.py"]
+    loader --> db[("MySQL")]
+    db --> match["matcher.py: matching rules"]
+    match --> ui["app.py: Streamlit screen"]
+    match --> api["api.py: FastAPI"]
+    match --> agent["agent.py: AI agent"]
+    ui --> explain["ai.py: AI explanation"]
+    ui --> agent
+    ui --> rag["rag.py: policy search"]
+    policy["policy.txt"] --> explain
+    policy --> rag
+    agent --> rag
+    explain --> gemini["Gemini API"]
+    agent --> gemini
+    rag --> gemini
+    ui --> human["Human review"]
+    human --> reviews[("Saved reviews")]
 ```
 
 ## Features

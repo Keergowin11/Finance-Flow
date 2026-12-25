@@ -1,0 +1,11 @@
+UNDERPAID: Before paying the balance, check for damaged goods, a credit note or a tax deduction. If none applies, pay the balance and record the reason.
+
+OVERPAID: Ask the vendor for a refund or a credit note. A finance manager must approve.
+
+MISSING_PAYMENT: Check the bank statement first. If not paid, schedule payment within 3 working days.
+
+DUPLICATE_INVOICE: Do not pay the second copy. Tell the vendor it is a duplicate.
+
+DUPLICATE_PAYMENT: Check the bank statement. If money left twice, ask the vendor to refund it.
+
+UNMATCHED_PAYMENT: Ask the vendor which invoice the payment is for. Do not link it without written confirmation.

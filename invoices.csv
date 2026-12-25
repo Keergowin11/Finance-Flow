@@ -1,0 +1,6 @@
+invoice_no,vendor,amount,due_date
+INV-001,Acme,12000.00,2026-11-10
+INV-002,Acme,5500.00,2026-11-15
+INV-003,Globex,8200.00,2026-11-20
+INV-004,Initech,3000.00,2026-12-01
+inv 001,Acme,12000.00,2026-11-10

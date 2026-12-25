@@ -1,0 +1,9 @@
+streamlit
+pandas
+sqlalchemy
+pymysql
+cryptography
+fastapi
+uvicorn
+google-genai
+pytest

@@ -1,0 +1,4 @@
+payment_id,vendor,reference,amount
+P1,Acme,INV001,12000.00
+P2,Acme,INV-002,5000.00
+P3,Initech,NEFT-8891,3000.00
